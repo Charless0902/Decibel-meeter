@@ -2695,7 +2695,7 @@
       c.width = Math.round(w * dpr);
       c.height = Math.round(h * dpr);
       c.classList.add('on');
-      const colors = ['--accent', '--main-hi', '--light', '--accent-hi', '--accent-deep'].map(cssVar);
+      const colors = ['--accent', '--light', '--accent-hi', '--accent-deep'].map(cssVar);
       for (let i = 0; i < count; i++) {
         this.parts.push({
           x: w / 2 + (Math.random() - 0.5) * w * 0.4,

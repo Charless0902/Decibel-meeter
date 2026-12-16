@@ -10,16 +10,14 @@
   --main-rgb: 82, 43, 43;
   --accent: #7fa1f2;
   --accent-rgb: 127, 161, 242;
-  --light: #f6ece8;
-  --light-rgb: 246, 236, 232;
+  --light: #cfa9a9;
+  --light-rgb: 207, 169, 169;
 
   /* shades mixed from the palette */
-  --main-hi: #d99a9a; /* main, lightened so it reads on the dark background */
-  --main-hi-rgb: 217, 154, 154;
   --accent-hi: #a6bff7; /* accent, lighter: button highlight */
   --accent-deep: #4b67b3; /* accent, darker: button edge */
-  --muted: #bda8a6; /* light 65% + main 35% */
-  --dim: #9c8280; /* light 45% + main 55% */
+  --muted: #ba9797; /* light 88% + dark 12%: secondary text */
+  --dim: #9a7b7b; /* light 70% + dark 30%: hints and axis labels */
 
   /* roles */
   --bg: var(--dark);
@@ -28,7 +26,7 @@
   --card-2: var(--main);
   --line: rgba(var(--light-rgb), 0.12);
   --text: var(--light);
-  --team0: var(--main-hi);
+  --team0: var(--light);
   --team1: var(--accent);
 
   /* status colours: meter zones and game results */
@@ -160,7 +158,7 @@ strong {
 }
 .brand-name em {
   font-style: normal;
-  background: linear-gradient(90deg, var(--accent), var(--main-hi));
+  background: linear-gradient(90deg, var(--accent), var(--light));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -657,7 +655,7 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-runnable-track {
   height: 10px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--main-hi), var(--accent));
+  background: linear-gradient(90deg, var(--light), var(--accent));
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -672,7 +670,7 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-moz-range-track {
   height: 10px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--main-hi), var(--accent));
+  background: linear-gradient(90deg, var(--light), var(--accent));
 }
 input[type="range"]::-moz-range-thumb {
   width: 26px;
@@ -935,7 +933,7 @@ textarea::placeholder {
 }
 
 /* team battle */
-[data-team="0"] { --team: var(--team0); --team-soft: rgba(var(--main-hi-rgb), 0.18); }
+[data-team="0"] { --team: var(--team0); --team-soft: rgba(var(--light-rgb), 0.14); }
 [data-team="1"] { --team: var(--team1); --team-soft: rgba(var(--accent-rgb), 0.18); }
 
 .team-card {
@@ -1253,7 +1251,7 @@ textarea::placeholder {
   font-weight: 700;
 }
 .grad {
-  background: linear-gradient(90deg, var(--accent), var(--main-hi));
+  background: linear-gradient(90deg, var(--accent), var(--light));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1346,7 +1344,7 @@ textarea::placeholder {
   letter-spacing: -0.02em;
   line-height: 1.05;
   overflow-wrap: anywhere;
-  background: linear-gradient(90deg, var(--main-hi), var(--accent));
+  background: linear-gradient(90deg, var(--light), var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1357,8 +1355,8 @@ textarea::placeholder {
   margin-top: 12px;
   padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(var(--main-hi-rgb), 0.14);
-  border: 1px solid rgba(var(--main-hi-rgb), 0.5);
+  background: var(--main);
+  border: 1px solid rgba(var(--light-rgb), 0.4);
   font-size: 1.15rem;
   font-weight: 900;
 }
@@ -1417,7 +1415,7 @@ textarea::placeholder {
   height: 100%;
   width: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--main-hi), var(--accent));
+  background: linear-gradient(90deg, var(--light), var(--accent));
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -1441,8 +1439,8 @@ textarea::placeholder {
   font-weight: 900;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: var(--main-hi);
-  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 0 34px rgba(var(--main-hi-rgb), 0.35);
+  color: var(--light);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 0 34px rgba(var(--light-rgb), 0.3);
   overflow-wrap: anywhere;
   line-height: 1.05;
   margin: 2px 0;
@@ -1610,7 +1608,7 @@ textarea::placeholder {
   left: -4px;
   right: -4px;
   height: 0;
-  border-top: 3px dashed var(--main-hi);
+  border-top: 3px dashed var(--accent-hi);
 }
 .vbar-floor {
   position: absolute;
