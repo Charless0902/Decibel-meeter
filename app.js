@@ -808,6 +808,8 @@
    * Browser app
    * =================================================================== */
   const $ = (id) => document.getElementById(id);
+  // A colour from the palette in style.css, so canvas drawings follow the theme.
+  const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const noop = () => {};
   const isIOS =
     /iP(hone|od|ad)/.test(navigator.userAgent) ||
@@ -1411,7 +1413,7 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
       c.width = Math.round(w * dpr);
       c.height = Math.round(h * dpr);
-      this.graph = { ctx: c.getContext('2d'), w: w, h: h, dpr: dpr };
+      this.graph = { ctx: c.getContext('2d'), w: w, h: h, dpr: dpr, light: cssVar('--light-rgb') || '255, 255, 255' };
     },
 
     drawGraph(now) {
@@ -1434,11 +1436,11 @@
       ctx.fillStyle = 'rgba(255, 77, 94, 0.09)';
       ctx.fillRect(0, 0, w, y80);
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.13)';
+      ctx.strokeStyle = `rgba(${g.light}, 0.13)`;
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 4]);
       ctx.font = '700 10px ui-rounded, system-ui, sans-serif';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fillStyle = `rgba(${g.light}, 0.45)`;
       [30, 60, 80, 100].forEach((v) => {
         ctx.beginPath();
         ctx.moveTo(0, Math.round(y(v)) + 0.5);
@@ -2693,7 +2695,7 @@
       c.width = Math.round(w * dpr);
       c.height = Math.round(h * dpr);
       c.classList.add('on');
-      const colors = ['#ff3e9a', '#ffd23f', '#2fe3ff', '#34e07a', '#8b5cff', '#ff8a3d'];
+      const colors = ['--accent', '--main-hi', '--light', '--accent-hi', '--accent-deep'].map(cssVar);
       for (let i = 0; i < count; i++) {
         this.parts.push({
           x: w / 2 + (Math.random() - 0.5) * w * 0.4,

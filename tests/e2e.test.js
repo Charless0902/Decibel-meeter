@@ -200,7 +200,7 @@ test('service worker caches the app so it opens offline', { skip }, async () => 
   await page.goto(origin + BASE);
   assert.equal(await page.title(), 'Loud Enough');
   assert.ok((await page.$$('#gaugeTicks line')).length > 15, 'app.js ran offline');
-  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(13, 8, 32)', 'CSS loaded offline');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(31, 16, 16)', 'CSS loaded offline');
   await page.goto(origin + BASE + 'index.html?from=homescreen');
   assert.equal(await page.isVisible('#micBtn'), true);
   assert.deepEqual(errors, []);
